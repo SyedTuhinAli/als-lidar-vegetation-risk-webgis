@@ -1,0 +1,79 @@
+[project]
+name = "spessartbahn-webgis"
+version = "1.0.0"
+description = "ALS LiDAR WebGIS for vegetation/powerline encroachment risk monitoring on a German rail corridor (Aschaffenburg-Lohr Spessartbahn)"
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "Proprietary - see LICENSE" }
+authors = [
+    { name = "Syed Tuhin Ali", email = "tuhinsyed@live.com" },
+]
+keywords = [
+    "lidar",
+    "als",
+    "point-cloud",
+    "gis",
+    "postgis",
+    "geoserver",
+    "potree",
+    "forestry",
+    "vegetation-management",
+    "webgis",
+]
+
+# This project is run as a notebook pipeline (see notebooks/ and
+# run_pipeline.py), not installed as a package -- there is no [build-system]
+# table on purpose. The list below mirrors environment.yml's dependencies
+# so that pyproject-aware tooling (ruff, mypy, pip-based installs) has one
+# consistent source of truth; conda + environment.yml remains the supported
+# way to set up the environment (see README "Setup").
+# Pinned from a working Windows env (conda list --export / pip freeze),
+# December 2026 -- kept in sync with environment.yml by hand; conda remains
+# the supported way to set this up (see README "Setup"), this list is for
+# pyproject-aware tooling (ruff, mypy, pip-based installs).
+dependencies = [
+    "numpy==1.26.4",
+    "pandas==3.0.5",
+    "geopandas==1.1.4",
+    "shapely==2.0.5",
+    "rasterio==1.4.3",
+    "scipy==1.17.1",
+    "scikit-image==0.20.0",
+    "scikit-learn==1.9.0",
+    "pyarrow==21.0.0",
+    "requests==2.34.2",
+    "tqdm==4.70.0",
+    "pyyaml==6.0.3",
+    "jupyterlab==4.6.3",
+    "laspy[lazrs]==2.7.0",
+    "pyrosm==0.13.1",
+    "psycopg2-binary==2.9.9",
+    "sqlalchemy==2.0.35",
+    "geoalchemy2==0.20.0",
+    "fiona==1.10.1",
+    "pyproj==3.6.1",
+]
+
+[project.urls]
+Repository = "https://github.com/SyedTuhinAli/als-lidar-vegetation-risk-webgis"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+# Notebook config/data cells can run long (file paths, parameter lists) --
+# not worth flagging line-length there.
+ignore = ["E501"]
+
+[tool.ruff.lint.isort]
+# api/'s modules (config.py, db.py, main.py, routes/, schemas/, services/)
+# run with api/ as the working directory, so ruff can't tell they're local
+# rather than third-party without this -- without it, it reorders imports
+# that are already correctly grouped (stdlib, third-party, blank line, local).
+known-first-party = ["config", "db", "main", "routes", "schemas", "services"]
+
+[tool.black]
+line-length = 100
+target-version = ["py311"]

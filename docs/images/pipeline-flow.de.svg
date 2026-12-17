@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1900 480" font-family="Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+<rect x="0" y="0" width="1900" height="480" fill="white"/>
+<text x="950.0" y="34" text-anchor="middle" font-size="22" font-weight="700" fill="#1f6f43">Durchgängige Pipeline — von der ALS-Punktwolke bis zum Browser</text>
+<text x="950.0" y="60" text-anchor="middle" font-size="15" fill="#6b6b6b">Zwei parallele Korridore (Bahn, Strom), eine gemeinsame Stage-Struktur · Bahn/Strom-Schritte markiert, wo sie sich unterscheiden</text>
+<rect x="40" y="108" width="200" height="232" rx="10" fill="#f4f4f4" stroke="#d9d9d9" stroke-width="1.4"/>
+<circle cx="140.0" cy="148" r="24" fill="#2e8b57"/>
+<rect x="130.0" y="138" width="20" height="20" rx="2" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="126.0" y1="143" x2="130.2" y2="143" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="126.0" y1="153" x2="130.2" y2="153" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="154.0" y1="143" x2="149.8" y2="143" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="154.0" y1="153" x2="149.8" y2="153" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="135.0" y1="134" x2="135.0" y2="138.2" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="145.0" y1="134" x2="145.0" y2="138.2" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="135.0" y1="162" x2="135.0" y2="157.8" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="145.0" y1="162" x2="145.0" y2="157.8" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+<text x="140.0" y="190" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f6f43">Stage 0</text>
+<text x="140.0" y="209" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">ALS-Klassifikation</text>
+<text x="140.0" y="236" text-anchor="middle" font-size="11" fill="#6b6b6b">Deep Learning · WSL2/GPU</text>
+<rect x="271.4" y="108" width="200" height="232" rx="10" fill="#f4f4f4" stroke="#d9d9d9" stroke-width="1.4"/>
+<circle cx="371.4" cy="148" r="24" fill="#2e8b57"/>
+<line x1="359.4" y1="142" x2="383.4" y2="142" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="377.4,137 383.4,142 377.4,147" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="383.4" y1="154" x2="359.4" y2="154" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="365.4,149 359.4,154 365.4,159" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+<text x="371.4" y="190" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f6f43">Stage 1a/1b</text>
+<text x="371.4" y="209" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">Bahn +</text>
+<text x="371.4" y="226" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">Strom Reklass</text>
+<text x="371.4" y="253" text-anchor="middle" font-size="11" fill="#222222">Bahn:</text>
+<text x="371.4" y="267" text-anchor="middle" font-size="11" fill="#222222">Infrastruktur-Reklassifikation</text>
+<text x="371.4" y="281" text-anchor="middle" font-size="11" fill="#222222">Strom:</text>
+<text x="371.4" y="295" text-anchor="middle" font-size="11" fill="#222222">Korridor-Reklassifikation + Extraktion</text>
+<rect x="502.79999999999995" y="108" width="200" height="232" rx="10" fill="#f4f4f4" stroke="#d9d9d9" stroke-width="1.4"/>
+<circle cx="602.8" cy="148" r="24" fill="#2e8b57"/>
+<line x1="592.8" y1="138" x2="602.8" y2="148" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="602.8" y1="148" x2="602.8" y2="160" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="612.8" y1="138" x2="602.8" y2="148" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="592.8" cy="138" r="2.6" fill="white"/>
+<circle cx="612.8" cy="138" r="2.6" fill="white"/>
+<circle cx="602.8" cy="160" r="2.6" fill="white"/>
+
+<text x="602.8" y="190" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f6f43">Stage 2a/2b</text>
+<text x="602.8" y="209" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">Korridorableitung</text>
+<text x="602.8" y="236" text-anchor="middle" font-size="11" fill="#222222">Bahn: Korridor- +</text>
+<text x="602.8" y="250" text-anchor="middle" font-size="11" fill="#222222">Baumsegmentierung</text>
+<text x="602.8" y="264" text-anchor="middle" font-size="11" fill="#222222">Strom: Spannfeld- +</text>
+<text x="602.8" y="278" text-anchor="middle" font-size="11" fill="#222222">Baumableitung</text>
+<rect x="734.1999999999999" y="108" width="200" height="232" rx="10" fill="#fdf1e3" stroke="#e0a85a" stroke-width="1.4"/>
+<circle cx="834.1999999999999" cy="148" r="24" fill="#b5651d"/>
+<path d="M 823.1999999999999 159 L 832.1999999999999 150 A 7 7 0 1 1 836.1999999999999 146 L 845.1999999999999 137" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="840.1999999999999" cy="142" r="3.2" fill="#b5651d" stroke="white" stroke-width="1.4"/>
+
+<text x="834.1999999999999" y="190" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b5651d">Manuelle QK</text>
+<text x="834.1999999999999" y="209" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">CloudCompare-Korrektur</text>
+<text x="834.1999999999999" y="236" text-anchor="middle" font-size="11" fill="#6b6b6b">Gleis/Vegetation ·</text>
+<text x="834.1999999999999" y="250" text-anchor="middle" font-size="11" fill="#6b6b6b">Masten/Leiter · Bäume</text>
+<rect x="965.5999999999999" y="108" width="200" height="232" rx="10" fill="#f4f4f4" stroke="#d9d9d9" stroke-width="1.4"/>
+<circle cx="1065.6" cy="148" r="24" fill="#2e8b57"/>
+<ellipse cx="1065.6" cy="138" rx="12" ry="4.5" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1053.6" y1="138" x2="1053.6" y2="158" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1077.6" y1="138" x2="1077.6" y2="158" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1053.6 158 A 12 4.5 0 0 0 1077.6 158" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 1053.6 148 A 12 4.5 0 0 0 1077.6 148" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+<text x="1065.6" y="190" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f6f43">Stage 3a/3b</text>
+<text x="1065.6" y="209" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">PostGIS-Regeln</text>
+<text x="1065.6" y="236" text-anchor="middle" font-size="11" fill="#222222">Bahn + Strom: Grow-in /</text>
+<text x="1065.6" y="250" text-anchor="middle" font-size="11" fill="#222222">Fall-in</text>
+<text x="1065.6" y="264" text-anchor="middle" font-size="11" fill="#6b6b6b">Regeltabelle (gemeinsame</text>
+<text x="1065.6" y="278" text-anchor="middle" font-size="11" fill="#6b6b6b">Logik)</text>
+<rect x="1197.0" y="108" width="200" height="232" rx="10" fill="#f4f4f4" stroke="#d9d9d9" stroke-width="1.4"/>
+<circle cx="1297.0" cy="148" r="24" fill="#2e8b57"/>
+<rect x="1285.0" y="134" width="24" height="7" rx="1.2" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1304.0" cy="137.5" r="1.4" fill="white"/>
+<rect x="1285.0" y="144" width="24" height="7" rx="1.2" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1304.0" cy="147.5" r="1.4" fill="white"/>
+<rect x="1285.0" y="154" width="24" height="7" rx="1.2" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1304.0" cy="157.5" r="1.4" fill="white"/>
+
+<text x="1297.0" y="190" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f6f43">Stage 4a/4b</text>
+<text x="1297.0" y="209" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">GeoServer-</text>
+<text x="1297.0" y="226" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">Veröffentlichung</text>
+<text x="1297.0" y="253" text-anchor="middle" font-size="11" fill="#222222">Bahn + Strom: WMS / WFS</text>
+<text x="1297.0" y="267" text-anchor="middle" font-size="11" fill="#6b6b6b">(gemeinsame Logik)</text>
+<rect x="1428.4" y="108" width="200" height="232" rx="10" fill="#f4f4f4" stroke="#d9d9d9" stroke-width="1.4"/>
+<circle cx="1528.4" cy="148" r="24" fill="#2e8b57"/>
+<polygon points="1528.4,135 1540.4,142 1528.4,149 1516.4,142" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1516.4" y1="142" x2="1516.4" y2="154" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1540.4" y1="142" x2="1540.4" y2="154" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1528.4" y1="149" x2="1528.4" y2="161" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1516.4" y1="154" x2="1528.4" y2="161" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1540.4" y1="154" x2="1528.4" y2="161" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+<text x="1528.4" y="190" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f6f43">Stage 5a/5b</text>
+<text x="1528.4" y="209" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">Potree-Octrees</text>
+<text x="1528.4" y="236" text-anchor="middle" font-size="11" fill="#222222">Bahn: Octrees je Segment</text>
+<text x="1528.4" y="250" text-anchor="middle" font-size="11" fill="#222222">Strom: Octrees je Spannfeld</text>
+<rect x="1659.8000000000002" y="108" width="200" height="232" rx="10" fill="#f4f4f4" stroke="#d9d9d9" stroke-width="1.4"/>
+<circle cx="1759.8000000000002" cy="148" r="24" fill="#2e8b57"/>
+<rect x="1746.8000000000002" y="137" width="26" height="22" rx="2" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="1746.8000000000002" y1="143" x2="1772.8000000000002" y2="143" stroke="white" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1750.8000000000002" cy="140" r="1.3" fill="white"/>
+
+<text x="1759.8000000000002" y="190" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1f6f43">Stage 6</text>
+<text x="1759.8000000000002" y="209" text-anchor="middle" font-size="13.5" font-weight="700" fill="#222222">Frontend</text>
+<text x="1759.8000000000002" y="236" text-anchor="middle" font-size="11" fill="#6b6b6b">Leaflet + Potree</text>
+<line x1="244" y1="224.0" x2="261.4" y2="224.0" stroke="#9a9a9a" stroke-width="2"/>
+<polygon points="261.4,219.0 269.4,224.0 261.4,229.0" fill="#9a9a9a"/>
+<line x1="475.4" y1="224.0" x2="492.79999999999995" y2="224.0" stroke="#9a9a9a" stroke-width="2"/>
+<polygon points="492.79999999999995,219.0 500.79999999999995,224.0 492.79999999999995,229.0" fill="#9a9a9a"/>
+<line x1="706.8" y1="224.0" x2="724.1999999999999" y2="224.0" stroke="#d98a2b" stroke-width="2"/>
+<polygon points="724.1999999999999,219.0 732.1999999999999,224.0 724.1999999999999,229.0" fill="#d98a2b"/>
+<line x1="938.1999999999999" y1="224.0" x2="955.5999999999999" y2="224.0" stroke="#d98a2b" stroke-width="2"/>
+<polygon points="955.5999999999999,219.0 963.5999999999999,224.0 955.5999999999999,229.0" fill="#d98a2b"/>
+<line x1="1169.6" y1="224.0" x2="1187.0" y2="224.0" stroke="#9a9a9a" stroke-width="2"/>
+<polygon points="1187.0,219.0 1195.0,224.0 1187.0,229.0" fill="#9a9a9a"/>
+<line x1="1401.0" y1="224.0" x2="1418.4" y2="224.0" stroke="#9a9a9a" stroke-width="2"/>
+<polygon points="1418.4,219.0 1426.4,224.0 1418.4,229.0" fill="#9a9a9a"/>
+<line x1="1632.4" y1="224.0" x2="1649.8000000000002" y2="224.0" stroke="#9a9a9a" stroke-width="2"/>
+<polygon points="1649.8000000000002,219.0 1657.8000000000002,224.0 1649.8000000000002,229.0" fill="#9a9a9a"/>
+<rect x="40" y="366" width="1820" height="70" rx="8" fill="#fffdf5" stroke="#e8dca0" stroke-width="1.4"/>
+<text x="62" y="393" font-size="14.5" font-weight="700" fill="#222222">Zwei parallele Korridore, eine Taxonomie:</text>
+<text x="62" y="415" font-size="13.2" fill="#6b6b6b">Bahn-Vegetationsrisiko und 380/110/20-kV-Stromleitungsrisiko werden über denselben PostGIS → GeoServer → Leaflet/Potree-Stack abgeleitet, bewertet und veröffentlicht — eine Pipeline, zwei Domänen, keine doppelte Logik.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTpmNjEwMDgwMy1lOTFkLTQ0MjItYmJjMy1iZDI0NDRlOWQ3ZjYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaALOsbZzM2ybcBjCNh1qDuEAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDpmMmZkNzllMy1lZDlhLTQ3ZjYtYTM3Ni01ODQ5YjRiYTI3ZmJscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoii09fFhPQe1tHyb4nNKVHwAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg2/T85Pdsv25l7PErIySoscMJYpccuKZwVgEMIZegh6ukZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaBvjeFZ5hwxSmjd3mKKQ+P0AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIM0NGSKlKxo9dElDkI1mhW0zTokxNdlHDuFyDmmy1WkoZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTQ8Zmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmY2MTAwODAzLWU5MWQtNDQyMi1iYmMzLWJkMjQ0NGU5ZDdmNi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQzMjg4OWM4LTVhNGQtNGYxZS1hMzUxLWI5NjExOTg2ZmZkMnJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDb9Pzk92y/bmXs8SsjJKixwwlilxy4pnBWAQwhl6CHq6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg6x7rL/K30zeTqOo86bhYJhA4FK0SrhmpLv3R9vsS/vKiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggkdL+7bUjSQo40KYWCBJqYWWIscyIEfm717lJsMiyQ4d0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQNc8N9n1RPLxVyYGi4Gsv/cIIujzBjRkQAAgZV+6BAHH7EvzIK0I2xSFRwOaPcpRHFnZS/GRLBfZby2Um+dCUBE=</c2pa:manifest></metadata></svg>

@@ -1,0 +1,46 @@
+# Data (large, re-generatable, and/or client-confidential — never committed)
+data/
+002_data/
+*.laz
+*.las
+*.LiAtt
+*.LiData
+*.npz
+*.bin
+*.gpkg
+*.parquet
+*.pbf
+*.pbf.part
+
+# Potree octrees (large binary, re-generatable from the notebooks)
+frontend/potree/
+potree/
+_scratch/
+
+# Third-party tool binaries (download separately, see README Setup)
+006_tools/
+
+# Credentials
+.env
+config.yaml
+config_old.yaml
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/run_logs/
+
+# VS Code
+.vscode/
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db

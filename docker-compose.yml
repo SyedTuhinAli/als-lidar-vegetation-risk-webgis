@@ -1,0 +1,61 @@
+services:
+  postgis:
+    image: postgis/postgis:16-3.4
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${PG_DB}
+      POSTGRES_USER: ${PG_USER}
+      POSTGRES_PASSWORD: ${PG_PASS}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    # Published on localhost only (not LAN/internet-reachable) -- required
+    # because run_pipeline.py / the stage notebooks connect to PostGIS via
+    # PG_HOST="localhost" when run on the host, outside Docker.
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PG_USER} -d ${PG_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  geoserver:
+    image: kartoza/geoserver:2.25.2
+    restart: unless-stopped
+    environment:
+      GEOSERVER_ADMIN_USER: ${GS_USER}
+      GEOSERVER_ADMIN_PASSWORD: ${GS_PASS}
+      # kartoza/geoserver ships with admin/geoserver unless these are set --
+      # always override them, including for local demo use.
+    volumes:
+      - gsdata:/opt/geoserver/data_dir
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:8080/geoserver/web/ || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 60s
+
+  api:
+    build: ./api
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      PG_HOST: postgis
+      GS_URL: http://geoserver:8080/geoserver
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgis:
+        condition: service_healthy
+      geoserver:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  gsdata:

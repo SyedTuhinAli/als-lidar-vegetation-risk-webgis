@@ -1,0 +1,37 @@
+name: pointcloud
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.11.18
+  - numpy=1.26.4
+  - pandas=3.0.5
+  - geopandas=1.1.4
+  - matplotlib=3.11.1
+  - shapely=2.0.5
+  - rasterio=1.4.3
+  - scipy=1.17.1
+  - scikit-image=0.20.0
+  - scikit-learn=1.9.0
+  - pyarrow=21.0.0
+  - requests=2.34.2
+  - tqdm=4.70.0
+  - pyyaml=6.0.3
+  - jupyterlab=4.6.3
+  - pip=26.2.1
+  - pip:
+    - laspy[lazrs]==2.7.0
+    - pyrosm==0.13.1
+    - psycopg2-binary==2.9.9
+    - sqlalchemy==2.0.35
+    - geoalchemy2==0.20.0
+    - fiona==1.10.1
+    - pyproj==3.6.1
+
+# Pinned from a working Windows env (conda list --export / pip freeze),
+# December 2026. Versions are plain (not full conda build strings, which
+# are platform/compiler-specific) so this stays portable across OSes.
+#
+# Recreate:
+#   conda env create -f environment.yml
+#   conda activate pointcloud

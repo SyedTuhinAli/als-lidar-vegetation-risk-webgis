@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install lint/test dependencies
+        run: |
+          pip install ruff black pytest httpx
+          pip install -r api/requirements.txt
+
+      - name: Lint (ruff)
+        run: ruff check api tests
+
+      - name: Format check (black)
+        run: black --check api tests
+
+      - name: Run tests
+        run: pytest tests/ -q
+
+  validate-compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate docker-compose.yml
+        run: |
+          cp env.example .env
+          docker compose config -q

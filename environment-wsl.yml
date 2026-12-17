@@ -1,0 +1,34 @@
+name: mls
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - numpy
+  - pandas
+  - scipy
+  - scikit-learn
+  - rasterio
+  - requests
+  - pdal                 # CLI only — called via subprocess in Stage 0, no Python bindings used
+  - jupyterlab
+  - pip
+  - pip:
+    - laspy[lazrs]
+
+# Recreate:
+#   conda env create -f environment-wsl.yml
+#   conda activate mls
+#
+# GPU stack — not pinnable in this file (depends on your CUDA driver / GPU
+# architecture), install after the env above. Stage 0 (stage0_classify.ipynb)
+# installs steps 2 and 3 automatically in Cells 3-4; step 1 is manual:
+#   1. PyTorch matching your CUDA version, from https://pytorch.org/get-started/locally/
+#      (this project used 2.7.0+cu128 for an RTX 5070 / sm_120 / Blackwell)
+#   2. torch_scatter / torch_cluster / torch_geometric — matched wheels from
+#      https://data.pyg.org/whl/ for your exact torch+cuda build
+#   3. Myria3D (https://github.com/IGNF/myria3d) — cloned from source and
+#      `pip install -e .`'d, not available as a package
+#
+# Not reproducible end-to-end without a CUDA GPU matching this stack — see
+# the Stage 0 section of README.md.

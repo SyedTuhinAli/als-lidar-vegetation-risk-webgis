@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Spessartbahn Corridor — Vegetation &amp; Power-Line Risk Monitor</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4leaflet/1.0.2/proj4leaflet.min.js"></script>
+<style>
+/* ── design tokens ─────────────────────────────────────────────────────── */
+:root{
+  --bg:#0b0f14; --surf:#131920; --surf2:#1a2330; --surf3:#202d3a;
+  --border:#253040; --border2:#2e3d4e;
+  --ink:#dce8f0; --mid:#8ba5b8; --dim:#4d6878; --faint:#2a3d4e;
+  --accent:#3ecfb2; --accent-dim:#1a6657;
+  --warn:#f0a030; --warn-dim:#7a4800;
+  --r1:#1a9850;--r2:#91cf60;--r3:#d9ef8b;
+  --r4:#fee08b;--r5:#fc8d59;--r6:#d73027;
+  /* Domain colours — applied consistently across map, labels, worklist, Potree */
+  --rail:#3ecfb2;          /* teal  — all rail-domain elements */
+  --power:#f0a030;         /* amber — all power-domain elements */
+  --rail-nb:#1a6657;       /* teal-dim — rail neighbour clouds in Potree */
+  --power-nb:#7a4800;      /* amber-dim — power neighbour clouds in Potree */
+  --cloud-sel:#00e676;     /* bright green — selected cloud in Potree */
+  --mono:"JetBrains Mono","Fira Code","Consolas",monospace;
+  --divider:5px;
+  --hdr-h:52px;
+  --lbar-h:34px;
+  --radius:5px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;background:var(--bg);color:var(--ink);
+  font-family:"Inter","Segoe UI",system-ui,sans-serif;font-size:13px;
+  -webkit-font-smoothing:antialiased;}
+
+/* ── shell ─────────────────────────────────────────────────────────────── */
+#shell{display:grid;grid-template-rows:var(--hdr-h) var(--lbar-h) 1fr;height:100vh;overflow:hidden;}
+
+/* ── header ────────────────────────────────────────────────────────────── */
+#hdr{
+  display:flex;align-items:center;gap:12px;padding:0 16px;
+  background:var(--surf);border-bottom:1px solid var(--border);
+  position:relative;
+}
+#hdr::after{
+  content:"";position:absolute;bottom:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--rail) 0%,var(--power) 60%,transparent 100%);
+  opacity:.55;
+}
+.mark{
+  width:28px;height:28px;border-radius:var(--radius);flex-shrink:0;
+  background:var(--surf2);border:1px solid var(--border2);
+  display:flex;align-items:center;justify-content:center;
+}
+.mark svg{width:14px;height:14px;fill:var(--rail);}
+.hdr-text .ttl{font-size:15px;font-weight:700;letter-spacing:-.02em;color:var(--ink);}
+.hdr-text .sub{
+  font-size:10.5px;color:var(--mid);letter-spacing:.01em;margin-top:1px;
+  display:flex;align-items:center;gap:6px;
+}
+.sub-sep{color:var(--dim);}
+.survey-tag{
+  background:var(--surf3);border:1px solid var(--border2);
+  border-radius:3px;padding:1px 5px;font-size:9.5px;
+  color:var(--mid);letter-spacing:.04em;
+}
+.sp{flex:1;}
+
+/* KPI stats */
+.stats{display:flex;gap:2px;}
+.stat{
+  display:flex;flex-direction:column;align-items:flex-end;
+  padding:0 12px;border-left:1px solid var(--border);
+}
+.stat:first-child{border-left:none;}
+.stat .v{
+  font-size:18px;font-weight:800;font-family:var(--mono);
+  font-variant-numeric:tabular-nums;line-height:1;color:var(--ink);
+}
+.stat .v.hi{color:var(--r6);}
+.stat .l{font-size:9px;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-top:2px;}
+.data-badge{
+  display:flex;align-items:center;gap:5px;padding:3px 8px;border-radius:3px;
+  background:var(--surf3);border:1px solid var(--border2);
+  font-size:10px;color:var(--dim);white-space:nowrap;
+}
+.data-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;}
+#lang-toggle{
+  display:flex;align-items:center;justify-content:center;
+  min-width:40px;padding:6px 14px;border-radius:var(--radius);
+  background:var(--surf3);border:1px solid var(--border2);
+  color:var(--ink);font-size:13px;font-weight:800;letter-spacing:.04em;
+  font-family:inherit;cursor:pointer;transition:all .15s;
+}
+#lang-toggle:hover{border-color:var(--accent);color:var(--accent);background:var(--surf2);}
+
+/* ── layer bar ─────────────────────────────────────────────────────────── */
+#lbar{
+  display:flex;align-items:center;gap:4px;padding:0 14px;
+  background:var(--surf);border-bottom:1px solid var(--border);font-size:12px;
+}
+.bl{font-size:9px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.12em;color:var(--dim);margin-right:8px;white-space:nowrap;}
+.ltog{
+  display:flex;align-items:center;gap:6px;padding:3px 10px;
+  border-radius:var(--radius);cursor:pointer;color:var(--dim);
+  border:1px solid transparent;transition:all .15s;user-select:none;font-size:11.5px;
+}
+.ltog:hover{background:var(--surf2);color:var(--mid);}
+.ltog.on{background:var(--surf2);border-color:var(--border2);color:var(--ink);}
+.ltog input{display:none;}
+.sw-line{width:18px;height:3px;border-radius:2px;}
+.sw-dot{width:9px;height:9px;border-radius:50%;}
+.sw-tower{display:inline-flex;align-items:center;justify-content:center;
+  width:12px;height:17px;flex-shrink:0;}
+
+/* ── workspace ─────────────────────────────────────────────────────────── */
+#ws{display:flex;min-height:0;overflow:hidden;}
+#map-col{position:relative;flex:1 1 0;min-width:200px;min-height:0;overflow:hidden;}
+#map{width:100%;height:100%;}
+.leaflet-container{background:#090d12;}
+
+/* drag divider */
+#divider{
+  width:var(--divider);flex:0 0 var(--divider);
+  background:var(--border);cursor:col-resize;
+  position:relative;z-index:800;
+  display:none;align-items:center;justify-content:center;
+  transition:background .15s;
+}
+#divider:hover,#divider.dragging{background:var(--accent);}
+#divider::after{
+  content:"";display:block;width:1px;height:28px;
+  border-left:1px dotted var(--dim);
+}
+
+/* right pc panel */
+#pc-col{
+  display:none;flex-direction:column;
+  flex:0 0 50%;min-width:160px;max-width:85vw;min-height:0;
+  background:var(--surf);border-left:1px solid var(--border);
+  overflow:hidden;position:relative;isolation:isolate;
+}
+#pc-col.open{display:flex;}
+
+/* pc panel header — position:relative + z-index:100 keeps it above the Potree canvas
+   which Potree sets to position:absolute covering the full pc-col height */
+#pc-hdr{
+  display:flex;align-items:center;gap:8px;padding:0 12px;
+  height:34px;border-bottom:1px solid var(--border);flex-shrink:0;
+  background:var(--surf2);position:relative;z-index:100;
+}
+#pc-title{
+  font-size:11px;font-weight:600;text-transform:uppercase;
+  letter-spacing:.07em;color:var(--mid);flex:1;
+  overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+}
+#pc-collapse{
+  padding:2px 8px;border-radius:3px;border:1px solid var(--border2);
+  background:transparent;color:var(--dim);font-size:10px;
+  cursor:pointer;transition:all .15s;margin-right:2px;
+}
+#pc-collapse:hover{border-color:var(--accent);color:var(--accent);}
+#pc-close{
+  padding:2px 9px;border-radius:3px;border:1px solid var(--mid);
+  background:var(--surf3);color:var(--ink);font-size:11px;
+  cursor:pointer;transition:all .15s;
+}
+#pc-close:hover{border-color:var(--r6);color:var(--r6);background:rgba(215,48,39,.1);}
+
+/* pc body — flex container below header; overflow:hidden clips Potree canvas */
+#pc-body{display:flex;flex:1;min-height:0;overflow:hidden;position:relative;}
+#potree_render_area{
+  position:relative;flex:1;min-width:0;min-height:0;
+  background:#060a0e;overflow:hidden;
+  /* contain:layout style — avoids scroll capture bug of contain:strict in Chromium */
+  contain:layout style;
+}
+/* Force Potree canvas to stay within its container and never escape into pc-hdr */
+#potree_render_area canvas{
+  display:block;
+  max-width:100%!important;max-height:100%!important;
+  position:absolute;top:0;left:0;
+}
+#potree_render_area #potree_sidebar_container,
+#potree_render_area #potree_description_container,
+#potree_render_area .potree_sidebar_toggle,
+#potree_render_area #potree_menu_toggle{display:none!important;}
+#potree_render_area>*{max-width:100%!important;max-height:100%!important;}
+
+/* 3D viewer label overlay */
+#viewer-label{
+  position:absolute;top:8px;left:10px;z-index:20;
+  background:rgba(11,15,20,.82);border:1px solid var(--border2);
+  border-radius:var(--radius);padding:3px 9px;
+  font-size:10px;font-weight:600;letter-spacing:.05em;
+  color:var(--mid);pointer-events:none;display:none;
+}
+#viewer-label.vis{display:block;}
+
+/* Non-blocking tunnel banner — sits ON TOP of the loaded point cloud (like
+   #viewer-label), unlike #pc-state which is a full opaque inset:0 overlay
+   meant for "nothing to show yet" states (loading/error/no-coverage). The
+   tunnel message must coexist with the already-rendered cloud, not replace
+   it -- using #pc-state for it was the bug: its opaque background covered
+   the canvas the moment the cloud finished loading, so the point cloud never
+   stayed visible. */
+#tunnel-banner{
+  position:absolute;bottom:10px;left:10px;right:10px;z-index:20;
+  background:rgba(11,15,20,.88);border:1px solid var(--border2);
+  border-radius:var(--radius);padding:8px 12px;
+  font-size:11px;line-height:1.55;color:var(--mid);
+  pointer-events:none;display:none;
+}
+#tunnel-banner.vis{display:block;}
+#tunnel-banner b{color:var(--ink);}
+
+/* Custom compass — built independently of Potree's own sidebar (which is
+   fully hidden elsewhere in this file), since the version bundled here
+   doesn't expose a documented standalone API for it without loading the
+   whole sidebar template. Starts hidden and is shown/hidden by
+   buildViewer/destroyPotree, matching #viewer-label's own show/hide pattern
+   so it doesn't linger when no cloud is loaded. */
+#potree-compass{
+  position:absolute;top:8px;right:10px;z-index:20;
+  width:46px;height:46px;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,rgba(32,40,50,.9),rgba(8,11,15,.92));
+  border:1.5px solid rgba(255,255,255,.22);
+  box-shadow:0 2px 8px rgba(0,0,0,.5);
+  display:none;align-items:center;justify-content:center;
+  pointer-events:none;
+}
+#potree-compass.vis{display:flex;}
+#compass-needle{
+  font-size:14px;font-weight:800;color:#ff5b4d;letter-spacing:0;
+  text-shadow:0 1px 2px rgba(0,0,0,.6);
+  transform-origin:center center;transition:transform .08s linear;
+}
+
+/* state overlay */
+#pc-state{
+  position:absolute;inset:0;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:10px;
+  color:var(--dim);font-size:12px;text-align:center;padding:20px;
+  background:#060a0e;z-index:10;
+}
+#pc-state .icon{font-size:28px;opacity:.22;line-height:1;}
+#pc-state.err .icon{opacity:.45;}
+#pc-state.err .msg{color:#e8835a;}
+#pc-state .msg{max-width:260px;line-height:1.65;color:var(--mid);}
+#pc-state .msg code{
+  font-family:var(--mono);font-size:10px;
+  background:var(--surf2);padding:2px 5px;border-radius:3px;
+  color:var(--mid);word-break:break-all;
+}
+.spinner{
+  width:22px;height:22px;border:2px solid var(--border2);
+  border-top-color:var(--accent);border-radius:50%;
+  animation:spin .7s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+
+/* segment meta sidebar */
+#seg-meta{
+  width:176px;flex-shrink:0;overflow-y:auto;
+  background:var(--surf2);border-left:1px solid var(--border);
+  display:none;flex-direction:column;
+}
+#seg-meta.vis{display:flex;}
+#seg-meta .mhd{
+  padding:7px 10px 5px;font-size:9px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.09em;color:var(--dim);
+  border-bottom:1px solid var(--border);
+}
+.mc{padding:5px 10px;border-bottom:1px solid rgba(37,48,64,.6);}
+.mk{font-size:9px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin-bottom:1px;}
+.mv{font-size:12px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;}
+.mv.hi{color:var(--r6);}.mv.md{color:var(--r4);}.mv.lo{color:var(--r1);}
+
+/* ── map overlays ──────────────────────────────────────────────────────── */
+#legend{
+  position:absolute;left:10px;bottom:28px;z-index:600;
+  background:rgba(19,25,32,.95);border:1px solid var(--border2);
+  border-radius:var(--radius);padding:10px 12px;
+  backdrop-filter:blur(8px);min-width:168px;
+}
+.leg-section-title{
+  font-size:9px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.1em;color:var(--dim);margin-bottom:5px;
+}
+.leg-divider{border:none;border-top:1px solid var(--border);margin:8px 0;}
+.ramp{display:flex;height:6px;border-radius:3px;overflow:hidden;margin-bottom:3px;}
+.ramp span{flex:1;}
+.rscale{
+  display:flex;justify-content:space-between;
+  color:var(--dim);font-size:9px;font-family:var(--mono);margin-bottom:2px;
+}
+.lrow{display:flex;align-items:center;gap:7px;margin-top:5px;color:var(--mid);font-size:11px;}
+.ldot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+
+/* Worklist */
+#wlp{
+  position:absolute;right:10px;top:10px;z-index:600;width:232px;
+  background:rgba(19,25,32,.95);border:1px solid var(--border2);
+  border-radius:var(--radius);overflow:hidden;backdrop-filter:blur(8px);
+  max-height:calc(100vh - 130px);display:flex;flex-direction:column;
+}
+#wlp .wh{
+  display:flex;align-items:center;gap:7px;padding:7px 11px 6px;
+  border-bottom:1px solid var(--border);
+  font-size:10px;font-weight:700;text-transform:uppercase;
+  letter-spacing:.08em;color:var(--mid);
+}
+.pdot{
+  width:7px;height:7px;border-radius:50%;background:var(--r6);flex-shrink:0;
+  box-shadow:0 0 0 0 rgba(215,48,39,.55);animation:pdot 2.4s ease infinite;
+}
+@keyframes pdot{70%{box-shadow:0 0 0 5px rgba(215,48,39,0);}100%{box-shadow:0 0 0 0 rgba(215,48,39,0);}}
+.wtabs{display:flex;border-bottom:1px solid var(--border);}
+.wtab{
+  flex:1;padding:5px 0;text-align:center;font-size:11px;font-weight:600;
+  cursor:pointer;color:var(--dim);border-bottom:2px solid transparent;
+  transition:color .15s,border-color .15s;white-space:nowrap;
+}
+.wtab:hover{color:var(--ink);}
+.wtab.on[data-tab="rail"]{color:var(--rail);border-bottom-color:var(--rail);}
+.wtab.on[data-tab="pow"]{color:var(--power);border-bottom-color:var(--power);}
+.wkey{
+  padding:4px 11px 3px;font-size:9px;color:var(--dim);
+  border-bottom:1px solid var(--border);letter-spacing:.03em;
+}
+.wlist{list-style:none;max-height:340px;overflow-y:auto;padding:2px 0;}
+.wlist::-webkit-scrollbar{width:3px;}
+.wlist::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+.wi{
+  display:flex;align-items:center;gap:7px;padding:5px 11px;
+  cursor:pointer;transition:background .12s;font-size:11.5px;
+}
+.wi:hover{background:var(--surf3);}
+.wrk{color:var(--dim);width:13px;font-size:10px;font-variant-numeric:tabular-nums;flex-shrink:0;}
+.wchip{width:8px;height:8px;border-radius:2px;flex-shrink:0;}
+.wlbl{flex:1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:11.5px;}
+.wlbl small{color:var(--dim);font-size:10px;}
+.wsc{font-weight:700;font-family:var(--mono);font-size:11px;font-variant-numeric:tabular-nums;flex-shrink:0;}
+
+/* ── segment + span labels ─────────────────────────────────────────────── */
+/* Rail domain: teal border */
+.seg-label{
+  display:inline-block;background:rgba(9,13,18,.92);
+  border:1.5px solid var(--rail);border-radius:var(--radius);
+  padding:3px 8px;font-size:11px;font-weight:700;
+  color:#e0f7f4;white-space:nowrap;font-family:var(--mono);
+  pointer-events:none;box-shadow:0 2px 10px rgba(62,207,178,.2);
+}
+.seg-label-nb{
+  display:inline-block;background:rgba(9,13,18,.82);
+  border:1px solid var(--rail);border-radius:var(--radius);
+  padding:2px 6px;font-size:9.5px;font-weight:500;
+  color:var(--rail);white-space:nowrap;font-family:var(--mono);
+  cursor:pointer;
+}
+/* Power domain: amber border */
+.pow-label{
+  display:inline-block;background:rgba(9,13,18,.92);
+  border:1.5px solid var(--power);border-radius:var(--radius);
+  padding:3px 8px;font-size:11px;font-weight:700;
+  color:#fff3e0;white-space:nowrap;font-family:var(--mono);
+  pointer-events:none;box-shadow:0 2px 10px rgba(240,160,48,.2);
+}
+.pow-label-nb{
+  display:inline-block;background:rgba(9,13,18,.82);
+  border:1px solid var(--power);border-radius:var(--radius);
+  padding:2px 6px;font-size:9.5px;font-weight:500;
+  color:var(--power);white-space:nowrap;font-family:var(--mono);
+  cursor:pointer;
+}
+
+/* Tower-click "select a span for risk" option list — injected into #pc-state
+   (see the tower onEachFeature click handler); border/text colour set inline
+   per-option to match that span's tier colour. */
+.tower-span-opt{
+  padding:6px 12px;border:1px solid;border-radius:var(--radius);
+  cursor:pointer;font-size:11.5px;font-weight:600;
+  background:rgba(255,255,255,.04);transition:background .15s;
+  text-align:left;pointer-events:auto;
+}
+.tower-span-opt:hover{background:rgba(255,255,255,.1);}
+
+body.resizing *{cursor:col-resize!important;user-select:none!important;}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+<div id="shell">
+
+  <!-- ── HEADER ─────────────────────────────────────────────────────────── -->
+  <header id="hdr">
+    <div class="mark">
+      <svg viewBox="0 0 14 14" xmlns="http://www.w3.org/2000/svg">
+        <rect x="1" y="1.5" width="2" height="11" rx="1"/>
+        <rect x="11" y="1.5" width="2" height="11" rx="1"/>
+        <rect x="1" y="3.5" width="12" height="1.5" rx=".5"/>
+        <rect x="1" y="6.5" width="12" height="1.5" rx=".5"/>
+        <rect x="1" y="9.5" width="12" height="1.5" rx=".5"/>
+      </svg>
+    </div>
+    <div class="hdr-text">
+      <div class="ttl" id="hdr-ttl">Spessartbahn Corridor · Risk Monitor</div>
+      <div class="sub">
+        <span id="hdr-route">Aschaffenburg – Lohr am Main</span>
+        <span class="sub-sep">·</span>
+        <span class="survey-tag" id="hdr-survey">Aerial LiDAR survey</span>
+        <span id="hdr-desc">Vegetation &amp; power-line encroachment</span>
+      </div>
+    </div>
+    <div class="sp"></div>
+    <div class="data-badge"><span class="dot"></span><span id="hdr-databadge">Data: ALS 2025</span></div>
+    <button id="lang-toggle">DE</button>
+    <div class="stats">
+      <div class="stat"><div class="v" id="s-seg">–</div><div class="l" id="l-seg">Rail segments</div></div>
+      <div class="stat"><div class="v" id="s-tree">–</div><div class="l" id="l-tree">Rail at-risk trees</div></div>
+      <div class="stat"><div class="v hi" id="s-hi">–</div><div class="l" id="l-hi">High severity trees</div></div>
+      <div class="stat"><div class="v" id="s-pspan" style="color:var(--power)">–</div><div class="l" id="l-pspan">Power spans (ALS)</div></div>
+      <div class="stat"><div class="v hi" id="s-ptree" style="color:var(--power)">–</div><div class="l" id="l-ptree">High encroach trees</div></div>
+    </div>
+  </header>
+
+  <!-- ── LAYER BAR ──────────────────────────────────────────────────────── -->
+  <div id="lbar">
+    <span class="bl" id="bl-layers">Layers</span>
+    <label class="ltog on" id="tw-seg">
+      <input type="checkbox" id="t-seg" checked>
+      <span class="sw-line" style="background:var(--rail)"></span>
+      <span id="lbl-seg">Rail corridor segments</span>
+    </label>
+    <label class="ltog on" id="tw-tree">
+      <input type="checkbox" id="t-tree" checked>
+      <span class="sw-dot" style="background:var(--r6)"></span>
+      <span id="lbl-tree">Rail trees (encroachment risk)</span>
+    </label>
+    <label class="ltog on" id="tw-pow">
+      <input type="checkbox" id="t-pow" checked>
+      <span class="sw-dot" style="background:var(--power)"></span>
+      <span id="lbl-pow">Power-line trees (encroachment)</span>
+    </label>
+    <label class="ltog on" id="tw-tower">
+      <input type="checkbox" id="t-tower" checked>
+      <span class="sw-tower"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 28" width="12" height="17" style="display:inline-block;vertical-align:middle;flex-shrink:0;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))">
+  <line x1="10" y1="2"  x2="1"  y2="27" stroke="#ffe033" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="10" y1="2"  x2="19" y2="27" stroke="#ffe033" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="2"  y1="24" x2="18" y2="24" stroke="#ffe033" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="3"  y1="19" x2="17" y2="19" stroke="#ffe033" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="5"  y1="11" x2="15" y2="11" stroke="#ffe033" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="10" cy="2" r="1.8" fill="#ffe033"/>
+</svg></span>
+      <span id="lbl-tower">Towers (studied spans)</span>
+    </label>
+    <label class="ltog on" id="tw-span">
+      <input type="checkbox" id="t-span" checked>
+      <span style="display:inline-flex;gap:1px;flex-shrink:0;">
+        <span class="sw-line" style="width:5px;background:#e63991"></span>
+        <span class="sw-line" style="width:5px;background:#f0a030"></span>
+        <span class="sw-line" style="width:5px;background:#4fc3f7"></span>
+      </span>
+      <span id="lbl-span">Power spans (380/110/20 kV)</span>
+    </label>
+    <label class="ltog on" id="tw-railinfra">
+      <input type="checkbox" id="t-railinfra" checked>
+      <span class="sw-dot" style="background:var(--rail)"></span>
+      <span id="lbl-railinfra">Rail infrastructure (track/wire/mast)</span>
+    </label>
+  </div>
+
+  <!-- ── WORKSPACE ──────────────────────────────────────────────────────── -->
+  <div id="ws">
+    <div id="map-col">
+      <div id="map"></div>
+
+      <!-- LEGEND -->
+      <div id="legend">
+        <div class="leg-section-title" id="leg-title-rail">Rail tree risk severity</div>
+        <div class="lrow"><span class="ldot" style="background:#d73027"></span><span id="leg-rail-high">High (grow-in or fall-in)</span></div>
+        <div class="lrow"><span class="ldot" style="background:#fc8d59"></span><span id="leg-rail-medium">Medium (grow-in or fall-in)</span></div>
+        <hr class="leg-divider">
+        <div class="leg-section-title" id="leg-title-tiers">Power line tiers</div>
+        <div class="lrow"><span style="display:inline-block;width:14px;height:3px;border-radius:2px;background:#e63991;flex-shrink:0;"></span><span id="leg-tier-big">380 kV (big)</span></div>
+        <div class="lrow"><span style="display:inline-block;width:14px;height:3px;border-radius:2px;background:#f0a030;flex-shrink:0;"></span><span id="leg-tier-medium">110 kV (medium)</span></div>
+        <div class="lrow"><span style="display:inline-block;width:14px;height:3px;border-radius:2px;background:#4fc3f7;flex-shrink:0;"></span><span id="leg-tier-small">20 kV (small)</span></div>
+        <hr class="leg-divider">
+        <div class="leg-section-title" id="leg-title-markers">Tree &amp; infrastructure markers</div>
+        <div class="lrow"><span class="ldot" style="background:#d73027"></span><span id="leg-rail-tree-high">Rail tree — high risk</span></div>
+        <div class="lrow"><span class="ldot" style="background:var(--power)"></span><span id="leg-pow-tree-high">Power tree — high encroachment</span></div>
+        <div class="lrow"><span class="ldot" style="background:#ffc04d"></span><span id="leg-pow-tree-medium">Power tree — medium encroachment</span></div>
+        <div class="lrow"><span class="ldot" style="background:var(--rail)"></span><span id="leg-railinfra">Rail infrastructure (track/wire/mast, display only)</span></div>
+        <div class="lrow">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 28" width="12" height="17" style="display:inline-block;vertical-align:middle;flex-shrink:0;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6))">
+  <line x1="10" y1="2"  x2="1"  y2="27" stroke="#ffe033" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="10" y1="2"  x2="19" y2="27" stroke="#ffe033" stroke-width="2.2" stroke-linecap="round"/>
+  <line x1="2"  y1="24" x2="18" y2="24" stroke="#ffe033" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="3"  y1="19" x2="17" y2="19" stroke="#ffe033" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="5"  y1="11" x2="15" y2="11" stroke="#ffe033" stroke-width="1.6" stroke-linecap="round"/>
+  <circle cx="10" cy="2" r="1.8" fill="#ffe033"/>
+</svg>
+          <span id="leg-tower">Tower (studied spans only) — click for adjacent spans</span>
+        </div>
+        <div class="lrow">
+          <span style="display:inline-block;width:18px;height:2px;flex-shrink:0;
+            background:repeating-linear-gradient(90deg,#5a5a5a 0,#5a5a5a 5px,transparent 5px,transparent 11px)">
+          </span>
+          <span id="leg-span-nodl">Power span — ALS not downloaded</span>
+        </div>
+      </div>
+
+      <!-- WORKLIST -->
+      <div id="wlp">
+        <div class="wh"><span class="pdot"></span><span id="wl-title">Priority worklist</span></div>
+        <div class="wtabs">
+          <div class="wtab on" id="tab-rail" data-tab="rail" onclick="switchTab('rail')">🛤 <span id="wl-tab-rail">Rail segments</span></div>
+          <div class="wtab"    id="tab-pow"  data-tab="pow"  onclick="switchTab('pow')">⚡ <span id="wl-tab-pow">Power spans</span></div>
+        </div>
+        <div class="wkey" id="wkey-rail">High = high-severity trees nearby · Total = all trees in segment</div>
+        <div class="wkey" id="wkey-pow" style="display:none">High = high-severity trees · Total = all trees in span</div>
+        <ol class="wlist" id="wl-rail"><li class="wi"><span class="wlbl i18n-loading" style="color:var(--dim)">Loading…</span></li></ol>
+        <ol class="wlist" id="wl-pow" style="display:none"><li class="wi"><span class="wlbl i18n-loading" style="color:var(--dim)">Loading…</span></li></ol>
+      </div>
+    </div><!-- /map-col -->
+
+    <div id="divider"></div>
+
+    <!-- RIGHT: 3D point cloud panel -->
+    <div id="pc-col">
+      <div id="pc-hdr">
+        <div id="pc-title">3D Point Cloud Viewer</div>
+        <button id="pc-collapse" onclick="toggleCollapse()" title="Collapse viewer">⟨⟩</button>
+        <button id="pc-close" onclick="closePC()">✕ <span id="pc-close-lbl">Close</span></button>
+      </div>
+      <div id="pc-body">
+        <div id="potree_render_area">
+          <div id="viewer-label"></div>
+          <div id="tunnel-banner"></div>
+          <div id="potree-compass"><div id="compass-needle">N</div></div>
+          <div id="pc-state">
+            <div class="icon">⬡</div>
+            <div class="msg" id="pc-state-default-msg">Select a segment or span on the map<br>to load its 3D point cloud here.</div>
+          </div>
+        </div>
+        <div id="seg-meta"><div class="mhd" id="meta-hd">Details</div></div>
+      </div>
+    </div>
+  </div><!-- /ws -->
+</div><!-- /shell -->
+
+<script src="js/page-setup.js"></script>
+<script src="js/map-core.js"></script>
+<script src="js/worklist.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/potree-viewer.js"></script>
+</body>
+</html>
